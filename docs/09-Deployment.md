@@ -40,20 +40,9 @@ Check: `nslookup musaraf.org.in` returns the VPS IP.
 ## 3. First-time setup on the VPS
 
 ```bash
-# 1. Deploy key for this repo
-ssh-keygen -t ed25519 -f ~/.ssh/github-portfolio -N "" -C "portfolio deploy"
-cat ~/.ssh/github-portfolio.pub      # add as a read-only Deploy key on GitHub
-cat >> ~/.ssh/config <<'EOF'
-Host github-portfolio
-  HostName github.com
-  User git
-  IdentityFile ~/.ssh/github-portfolio
-  IdentitiesOnly yes
-EOF
-
-# 2. Clone
+# 1-2. Clone (the repo is public, so HTTPS needs no deploy key)
 cd /var/www/workspace
-git clone git@github-portfolio:musarafhossain/Portfolio.git Portfolio
+git clone https://github.com/musarafhossain/Portfolio.git Portfolio
 
 # 3. Backend env
 cd Portfolio/backend
@@ -67,13 +56,14 @@ mkdir -p data uploads && chmod 700 data
 # 4. API with PM2
 bash /var/www/workspace/Portfolio/deploy/deploy.sh
 
-# 5. nginx
-cp /var/www/workspace/Portfolio/deploy/nginx-portfolio.conf /etc/nginx/sites-available/musaraf.org.in
-ln -s /etc/nginx/sites-available/musaraf.org.in /etc/nginx/sites-enabled/
-nginx -t && systemctl reload nginx
+# 5. Site files: run deploy/publish-site.sh on the PC once, so app/out exists
 
-# 6. HTTPS
-certbot --nginx -d musaraf.org.in -d www.musaraf.org.in
+# 6. nginx (the config already holds the HTTPS part; the certificate exists)
+cp /etc/nginx/sites-available/musaraf.org.in /root/musaraf.org.in.nginx.bak   # keep the old one
+cp /var/www/workspace/Portfolio/deploy/nginx-portfolio.conf /etc/nginx/sites-available/musaraf.org.in
+nginx -t && systemctl reload nginx
+# No certificate yet on a new server? Issue one first:
+#   certbot certonly --nginx -d musaraf.org.in -d www.musaraf.org.in
 ```
 
 Put the hash in single quotes in `.env` if your editor or shell would touch the `$` signs. To change the password later, run `hash-password` again, replace `ADMIN_PASSWORD_HASH` and `pm2 reload portfolio-api` (keep `JWT_SECRET` to stay logged in, change it to log out everywhere).
