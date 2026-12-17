@@ -16,6 +16,8 @@ const ALLOWED = {
 }
 
 fs.mkdirSync(config.uploadDir, { recursive: true })
+// nginx (www-data) serves these files straight from disk, so it must be able to read the folder.
+fs.chmodSync(config.uploadDir, 0o755)
 
 const upload = multer({
   storage: multer.diskStorage({

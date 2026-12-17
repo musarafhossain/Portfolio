@@ -83,28 +83,41 @@
   ],
   "projects": [
     {
-      "id": "proj-1",
-      "title": "Physio Clinic Platform",
-      "summary": "Booking and patient management for a physiotherapy clinic.",
-      "description": "",
-      "image": "",
-      "tags": ["Next.js", "Express", "MySQL"],
-      "liveUrl": "",
+      "id": "proj-flyash",
+      "title": "FlyAsh — Brick Factory Management",
+      "summary": "Sales, labour and expense management app for a fly ash brick factory — on Android, Web and Windows.",
+      "description": "An all-in-one business app built for a fly ash brick manufacturer.\n\n• Sales & advance bookings with payments, tax and outstanding dues\n• Customer, product, supplier and purchase management\n• Daily labour attendance and wage tracking\n• Expense tracking with reports and net-profit view\n• Multi-user access, English + Bengali UI, light/dark mode with 5 accent themes\n\nOne Flutter codebase ships to Android, Web and Windows, backed by an AdonisJS API and MySQL.",
+      "image": "/uploads/1797470846039-dce7406d413d.png",
+      "tags": [
+        "Flutter",
+        "AdonisJS",
+        "MySQL",
+        "Android",
+        "Windows"
+      ],
+      "liveUrl": "https://flyash.musaraf.org.in",
       "repoUrl": "",
       "featured": true,
-      "year": "2025"
+      "year": "2026"
     },
     {
-      "id": "proj-2",
-      "title": "FlyAsh Business Site",
-      "summary": "Company website with product catalogue and enquiry form.",
-      "description": "",
-      "image": "",
-      "tags": ["Next.js", "Tailwind CSS"],
-      "liveUrl": "",
+      "id": "proj-physio",
+      "title": "Physio — Clinic Management",
+      "summary": "Patient, attendance and billing management for a physiotherapy clinic, with an Android app.",
+      "description": "A clinic management system built for a physiotherapy practice.\n\n• Patient records and daily session attendance\n• Per-session billing with payments and dues tracking\n• Automatic reminder every 15 sessions\n• Secure JWT login for clinic staff\n\nBuilt with Next.js, MUI and React Query on the front end, an Express 5 + MySQL API, and packaged as an Android app with Capacitor.",
+      "image": "/uploads/1797470847397-33a901f4839e.png",
+      "tags": [
+        "Next.js",
+        "MUI",
+        "React Query",
+        "Express",
+        "MySQL",
+        "Capacitor"
+      ],
+      "liveUrl": "https://physio.musaraf.org.in",
       "repoUrl": "",
       "featured": true,
-      "year": "2025"
+      "year": "2026"
     }
   ],
   "contact": {
