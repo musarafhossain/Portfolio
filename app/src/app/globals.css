@@ -49,3 +49,86 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- 3D look ---------- */
+
+/* Soft coloured light behind the hero scene. */
+.hero-glow {
+  background:
+    radial-gradient(60% 55% at 72% 45%, color-mix(in oklab, var(--accent) 28%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 15% 20%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 70%);
+}
+
+/* A perspective floor grid that scrolls towards the viewer. */
+.hero-grid {
+  perspective: 600px;
+  overflow: hidden;
+  mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+}
+.hero-grid::before {
+  content: "";
+  position: absolute;
+  inset: -50% -50% 0;
+  transform: rotateX(68deg);
+  transform-origin: bottom;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--accent) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--accent) 35%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: grid-move 3s linear infinite;
+}
+@keyframes grid-move {
+  to {
+    background-position: 0 56px;
+  }
+}
+
+/* Layered text shadow gives the name some depth. */
+.text-3d {
+  text-shadow:
+    0 1px 0 color-mix(in oklab, var(--accent) 55%, #000),
+    0 2px 0 color-mix(in oklab, var(--accent) 45%, #000),
+    0 3px 0 color-mix(in oklab, var(--accent) 35%, #000),
+    0 4px 0 color-mix(in oklab, var(--accent) 25%, #000),
+    0 10px 24px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+/* Glassy card surface used by the tilt cards. */
+.glass {
+  background: linear-gradient(145deg, color-mix(in oklab, var(--surface-2) 85%, transparent), color-mix(in oklab, var(--surface) 70%, transparent));
+  backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid::before {
+    animation: none;
+  }
+}
+
+/* 3D hover tilt (TiltCard). */
+.tilt-wrap {
+  perspective: 1000px;
+}
+.tilt-card {
+  border-radius: 1rem;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tilt-card[data-active] {
+  transition: transform 0.12s ease-out;
+}
+.tilt-glare {
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.1), transparent 45%);
+}
+.tilt-card[data-active] .tilt-glare {
+  opacity: 1;
+}
+
+/* Glowing core behind the skill sphere. */
+.sphere-core {
+  background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--accent) 55%, transparent), color-mix(in oklab, var(--accent) 8%, transparent) 60%, transparent 72%);
+  filter: blur(24px);
+}

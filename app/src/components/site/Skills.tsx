@@ -1,6 +1,9 @@
 "use client";
 
+import { useReducedMotion } from "motion/react";
 import LogoLoop from "@/components/react-bits/LogoLoop";
+import SkillSphere from "@/components/three/SkillSphere";
+import { TiltCard } from "./TiltCard";
 import type { SiteContent } from "@/lib/content-types";
 import { Reveal, Section } from "./Section";
 
@@ -8,8 +11,17 @@ export function Skills({ content }: { content: SiteContent }) {
   const groups = content.skills.filter((g) => g.items.length > 0);
   const names = Array.from(new Set(groups.flatMap((g) => g.items.map((i) => i.name)))).filter(Boolean);
 
+  const reduceMotion = useReducedMotion() ?? false;
+
   return (
     <Section id="skills" eyebrow="Skills" title="Tools and technologies I work with">
+      {names.length > 5 && (
+        <Reveal className="mb-10">
+          <SkillSphere names={names.slice(0, 40)} reduceMotion={reduceMotion} />
+          <p className="mt-2 text-center text-xs text-muted">Drag to spin</p>
+        </Reveal>
+      )}
+
       {names.length > 2 && (
         <div className="mb-14 -mx-5 sm:mx-0">
           <LogoLoop
@@ -35,7 +47,8 @@ export function Skills({ content }: { content: SiteContent }) {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {groups.map((g, gi) => (
           <Reveal key={`${g.group}-${gi}`} delay={gi * 0.05}>
-            <div className="h-full rounded-2xl border border-border bg-surface p-6">
+            <TiltCard max={6}>
+            <div className="glass h-full rounded-2xl border border-border p-6">
               <h3 className="text-lg font-semibold">{g.group}</h3>
               <ul className="mt-5 space-y-4">
                 {g.items.map((s, i) => {
@@ -56,6 +69,7 @@ export function Skills({ content }: { content: SiteContent }) {
                 })}
               </ul>
             </div>
+            </TiltCard>
           </Reveal>
         ))}
       </div>

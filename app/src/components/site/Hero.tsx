@@ -4,6 +4,7 @@ import { ArrowUpRight01Icon, Download04Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
+import { useSyncExternalStore } from "react";
 import BlurText from "@/components/react-bits/BlurText";
 import RotatingText from "@/components/react-bits/RotatingText";
 import ShinyText from "@/components/react-bits/ShinyText";
@@ -12,22 +13,44 @@ import type { SiteContent } from "@/lib/content-types";
 import { safeUrl } from "@/lib/utils";
 import { SocialIcon } from "./icons";
 
-// WebGL background: loaded after the page so it never blocks first paint.
-const Aurora = dynamic(() => import("@/components/react-bits/Aurora"), { ssr: false });
+// 3D WebGL scene: loaded after the page so it never blocks first paint.
+const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
+
+const noopSubscribe = () => () => {};
+
+let webglCache: boolean | undefined;
+function hasWebGL() {
+  if (webglCache === undefined) {
+    try {
+      const c = document.createElement("canvas");
+      webglCache = !!(c.getContext("webgl2") || c.getContext("webgl"));
+    } catch {
+      webglCache = false;
+    }
+  }
+  return webglCache;
+}
 
 export function Hero({ content }: { content: SiteContent }) {
   const { profile, socials, theme, sections } = content;
   const reduceMotion = useReducedMotion();
   const roles = profile.roles.filter(Boolean);
   const resume = safeUrl(profile.resumeUrl);
+  // false on the server, real check in the browser
+  const webgl = useSyncExternalStore(noopSubscribe, hasWebGL, () => false);
+  const colors = [theme.accent, ...theme.auroraColors].filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)).slice(0, 3);
 
   return (
     <section id="top" className="relative isolate flex min-h-svh items-center overflow-hidden">
-      <div className="absolute inset-0 -z-10 opacity-60" aria-hidden>
-        {!reduceMotion && theme.auroraColors.length >= 2 && (
-          <Aurora colorStops={theme.auroraColors} amplitude={1} blend={0.5} speed={0.6} />
+      <div className="absolute inset-0 -z-10" aria-hidden>
+        <div className="hero-glow absolute inset-0" />
+        <div className="hero-grid absolute inset-x-0 bottom-0 h-1/2" />
+        {!reduceMotion && webgl && (
+          <div className="absolute inset-0 opacity-45 md:opacity-100">
+            <HeroScene colors={colors} />
+          </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/40 to-background" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
       </div>
 
       <div className="mx-auto w-full max-w-6xl px-5 pt-24 pb-16">
@@ -42,7 +65,7 @@ export function Hero({ content }: { content: SiteContent }) {
         )}
 
         <p className="text-lg text-muted sm:text-xl">{profile.greeting}</p>
-        <h1 className="mt-2 text-5xl font-bold tracking-tight sm:text-7xl">
+        <h1 className="text-3d mt-2 text-4xl font-bold tracking-tight min-[420px]:text-5xl sm:text-7xl">
           <BlurText key={profile.name} text={profile.name} animateBy="letters" delay={40} trigger="load" />
         </h1>
 

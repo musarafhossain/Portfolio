@@ -4,6 +4,7 @@ import { ArrowUpRight01Icon, Cancel01Icon, Github01Icon } from "@hugeicons/core-
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
+import { TiltCard } from "./TiltCard";
 import type { Project, SiteContent } from "@/lib/content-types";
 import { assetUrl, cn, safeUrl } from "@/lib/utils";
 import { Reveal, Section } from "./Section";
@@ -160,6 +161,7 @@ export function Projects({ content }: { content: SiteContent }) {
       <div className="grid gap-6 md:grid-cols-2">
         {shown.map((p, i) => (
           <Reveal key={p.id} delay={(i % 2) * 0.08}>
+            <TiltCard max={7}>
             <SpotlightCard
               spotlightColor="color-mix(in srgb, var(--accent) 25%, transparent)"
               className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface"
@@ -202,6 +204,7 @@ export function Projects({ content }: { content: SiteContent }) {
                 </div>
               </div>
             </SpotlightCard>
+            </TiltCard>
           </Reveal>
         ))}
       </div>
