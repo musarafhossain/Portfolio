@@ -36,8 +36,14 @@ export default function HomeClient({ initial }: { initial: SiteContent }) {
 
   return (
     <div style={style} className="flex flex-1 flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:font-medium focus:text-white"
+      >
+        Skip to content
+      </a>
       <Navbar content={content} />
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Hero content={content} />
         {s.about && <About content={content} />}
         {s.skills && content.skills.length > 0 && <Skills content={content} />}
