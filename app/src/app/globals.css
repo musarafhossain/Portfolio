@@ -132,3 +132,59 @@ body {
   background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--accent) 55%, transparent), color-mix(in oklab, var(--accent) 8%, transparent) 60%, transparent 72%);
   filter: blur(24px);
 }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Hero bubble portrait ---------- */
+@keyframes blob-morph {
+  0%, 100% { border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%; }
+  33% { border-radius: 42% 58% 38% 62% / 60% 40% 60% 40%; }
+  66% { border-radius: 55% 45% 62% 38% / 40% 55% 45% 60%; }
+}
+@keyframes bubble-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4px, -14px, 0) scale(1.04); }
+}
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+.bubble-blob {
+  border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%;
+  animation: blob-morph 12s ease-in-out infinite;
+  box-shadow:
+    0 0 0 6px color-mix(in oklab, var(--accent) 25%, transparent),
+    0 30px 80px -20px color-mix(in oklab, var(--accent) 60%, transparent);
+}
+.bubble-shine {
+  background:
+    radial-gradient(circle at 28% 18%, rgb(255 255 255 / 0.28), transparent 32%),
+    linear-gradient(to top, color-mix(in oklab, var(--accent) 30%, transparent), transparent 45%);
+}
+.bubble-glow {
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 45%, transparent), transparent 65%);
+  filter: blur(30px);
+}
+.bubble-orbit {
+  border: 1.5px dashed color-mix(in oklab, var(--accent) 45%, transparent);
+  animation: orbit-spin 40s linear infinite;
+}
+.bubble {
+  color: var(--foreground);
+  background:
+    radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.35), transparent 40%),
+    radial-gradient(circle at 70% 80%, color-mix(in oklab, var(--accent) 35%, transparent), transparent 60%),
+    color-mix(in oklab, var(--surface) 55%, transparent);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow:
+    inset -6px -8px 16px color-mix(in oklab, var(--accent) 25%, transparent),
+    inset 4px 4px 10px rgb(255 255 255 / 0.12),
+    0 10px 30px -10px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(8px);
+  animation: bubble-float 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble-blob, .bubble, .bubble-orbit { animation: none; }
+}

@@ -1,11 +1,18 @@
 "use client";
 
-import { ArrowUpRight01Icon, Cancel01Icon, Github01Icon } from "@hugeicons/core-free-icons";
+import {
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  ArrowUpRight01Icon,
+  Cancel01Icon,
+  Github01Icon,
+  Image02Icon,
+} from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { TiltCard } from "./TiltCard";
-import type { Project, SiteContent } from "@/lib/content-types";
+import { projectImages, type Project, type SiteContent } from "@/lib/content-types";
 import { assetUrl, cn, safeUrl } from "@/lib/utils";
 import { Reveal, Section } from "./Section";
 
@@ -17,7 +24,13 @@ function ProjectImage({ project, className }: { project: Project; className?: st
     <div className={cn("aspect-video overflow-hidden bg-surface-2", className)}>
       {img ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={img} alt={project.title} loading="lazy" className="size-full object-cover" />
+        <img
+          src={img}
+          alt={`${project.title} — screenshot`}
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover object-top"
+        />
       ) : (
         <div className="grid size-full place-items-center bg-gradient-to-br from-accent/30 to-transparent text-4xl font-bold text-foreground/30">
           {project.title.slice(0, 2)}
@@ -61,6 +74,94 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
+/** Screenshot viewer: main image, arrows, thumbnails, arrow-key navigation. */
+function Gallery({ project, onClose }: { project: Project; onClose: () => void }) {
+  const images = projectImages(project);
+  const [index, setIndex] = useState(0);
+  const count = images.length;
+  const go = useCallback((d: number) => setIndex((i) => (i + d + count) % count), [count]);
+
+  useEffect(() => {
+    if (count < 2) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [count, go]);
+
+  const close = (
+    <button
+      type="button"
+      onClick={onClose}
+      aria-label="Close"
+      className="absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur transition-colors hover:bg-black/80"
+    >
+      <HugeiconsIcon icon={Cancel01Icon} size={18} />
+    </button>
+  );
+
+  if (count === 0) {
+    return (
+      <div className="relative">
+        <ProjectImage project={project} />
+        {close}
+      </div>
+    );
+  }
+
+  const arrow = "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-black/60 text-white backdrop-blur transition-colors hover:bg-black/80";
+  return (
+    <div>
+      <div className="relative aspect-video overflow-hidden bg-black">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          key={images[index]}
+          src={assetUrl(images[index])}
+          alt={`${project.title} — screenshot ${index + 1} of ${count}`}
+          className="size-full animate-[fade-in_.3s_ease] object-contain"
+        />
+        {close}
+        {count > 1 && (
+          <>
+            <button type="button" onClick={() => go(-1)} aria-label="Previous screenshot" className={cn(arrow, "left-3")}>
+              <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
+            </button>
+            <button type="button" onClick={() => go(1)} aria-label="Next screenshot" className={cn(arrow, "right-3")}>
+              <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
+            </button>
+            <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 font-mono text-xs text-white backdrop-blur">
+              {index + 1} / {count}
+            </span>
+          </>
+        )}
+      </div>
+      {count > 1 && (
+        <ul className="flex gap-2 overflow-x-auto border-b border-border bg-surface-2/50 p-3" aria-label="Screenshots">
+          {images.map((src, i) => (
+            <li key={`${src}-${i}`} className="shrink-0">
+              <button
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Show screenshot ${i + 1}`}
+                aria-current={i === index}
+                className={cn(
+                  "block h-14 w-24 overflow-hidden rounded-md border-2 transition",
+                  i === index ? "border-accent" : "border-transparent opacity-60 hover:opacity-100",
+                )}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={assetUrl(src)} alt="" loading="lazy" className="size-full object-cover object-top" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function ProjectDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -81,17 +182,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
     >
       {project && (
         <article>
-          <div className="relative">
-            <ProjectImage project={project} />
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close"
-              className="absolute top-3 right-3 grid size-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur transition-colors hover:bg-black/80"
-            >
-              <HugeiconsIcon icon={Cancel01Icon} size={18} />
-            </button>
-          </div>
+          <Gallery key={project.id} project={project} onClose={onClose} />
           <div className="space-y-5 p-6 sm:p-8">
             <div className="flex items-start justify-between gap-3">
               <h3 id="project-dialog-title" className="text-2xl font-semibold">
@@ -172,7 +263,15 @@ export function Projects({ content }: { content: SiteContent }) {
                 aria-label={`Open details for ${p.title}`}
                 className="group block overflow-hidden text-left"
               >
-                <ProjectImage project={p} className="transition-transform duration-500 group-hover:scale-[1.03]" />
+                <span className="relative block">
+                  <ProjectImage project={p} className="transition-transform duration-500 group-hover:scale-[1.03]" />
+                  {projectImages(p).length > 1 && (
+                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 text-xs text-white backdrop-blur">
+                      <HugeiconsIcon icon={Image02Icon} size={14} />
+                      {projectImages(p).length} screens
+                    </span>
+                  )}
+                </span>
               </button>
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-start justify-between gap-3">
@@ -192,13 +291,13 @@ export function Projects({ content }: { content: SiteContent }) {
                 </div>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
                   <ProjectLinks project={p} />
-                  {p.description && (
+                  {(p.description || projectImages(p).length > 1) && (
                     <button
                       type="button"
                       onClick={() => setOpen(p)}
                       className="text-sm font-medium text-muted underline-offset-4 hover:text-foreground hover:underline"
                     >
-                      Details
+                      {projectImages(p).length > 1 ? "Details & screens" : "Details"}
                     </button>
                   )}
                 </div>

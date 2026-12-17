@@ -1,4 +1,4 @@
-import type { SiteContent } from "./content-types";
+import { projectImages, type SiteContent } from "./content-types";
 import { assetUrl } from "./utils";
 
 /**
@@ -60,7 +60,7 @@ export function buildJsonLd(content: SiteContent) {
     name: profile.name,
     url: `${SITE_URL}/`,
     jobTitle: profile.role || undefined,
-    description: profile.tagline || seo.description,
+    description: seo.description || profile.tagline,
     image,
     sameAs: profileLinks(content),
     knowsAbout: knowsAbout.length ? knowsAbout : undefined,
@@ -110,7 +110,7 @@ export function buildJsonLd(content: SiteContent) {
           "@type": "CreativeWork",
           name: p.title,
           description: p.summary || p.description || undefined,
-          image: p.image ? absoluteUrl(p.image) : undefined,
+          image: projectImages(p).length ? projectImages(p).map(absoluteUrl) : undefined,
           url: p.liveUrl || p.repoUrl || `${SITE_URL}/#projects`,
           keywords: p.tags.length ? p.tags.join(", ") : undefined,
           dateCreated: p.year || undefined,

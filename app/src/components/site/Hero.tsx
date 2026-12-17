@@ -11,6 +11,7 @@ import ShinyText from "@/components/react-bits/ShinyText";
 import StarBorder from "@/components/react-bits/StarBorder";
 import type { SiteContent } from "@/lib/content-types";
 import { safeUrl } from "@/lib/utils";
+import { HeroPortrait } from "./HeroPortrait";
 import { SocialIcon } from "./icons";
 
 // 3D WebGL scene: loaded after the page so it never blocks first paint.
@@ -47,13 +48,14 @@ export function Hero({ content }: { content: SiteContent }) {
         <div className="hero-grid absolute inset-x-0 bottom-0 h-1/2" />
         {!reduceMotion && webgl && (
           <div className="absolute inset-0 opacity-45 md:opacity-100">
-            <HeroScene colors={colors} />
+            <HeroScene colors={colors} blob={!profile.photo} />
           </div>
         )}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
       </div>
 
-      <div className="mx-auto w-full max-w-6xl px-5 pt-24 pb-16">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pt-24 pb-16 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="order-2 min-w-0 lg:order-1">
         {profile.available && profile.availableText && (
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 text-sm backdrop-blur">
             <span className="relative flex size-2">
@@ -65,7 +67,7 @@ export function Hero({ content }: { content: SiteContent }) {
         )}
 
         <p className="text-lg text-muted sm:text-xl">{profile.greeting}</p>
-        <h1 className="text-3d mt-2 text-4xl font-bold tracking-tight min-[420px]:text-5xl sm:text-7xl">
+        <h1 className="text-3d mt-2 text-[2.2rem] leading-none font-bold tracking-tight min-[420px]:text-5xl sm:text-7xl">
           <BlurText key={profile.name} text={profile.name} animateBy="letters" delay={40} trigger="load" />
         </h1>
 
@@ -138,6 +140,10 @@ export function Hero({ content }: { content: SiteContent }) {
             })}
           </ul>
         )}
+        </div>
+        <div className="order-1 lg:order-2 lg:w-[26rem]">
+          <HeroPortrait content={content} />
+        </div>
       </div>
     </section>
   );

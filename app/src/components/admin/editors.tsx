@@ -19,6 +19,7 @@ import {
   Card,
   ColorField,
   Grid,
+  GalleryField,
   ImageField,
   LinesField,
   ListEditor,
@@ -282,6 +283,7 @@ export function ProjectsEditor({ value, onChange }: Editor<Project[]>) {
           summary: "",
           description: "",
           image: "",
+          images: [],
           tags: [],
           liveUrl: "",
           repoUrl: "",
@@ -303,7 +305,13 @@ export function ProjectsEditor({ value, onChange }: Editor<Project[]>) {
               <TextField label="Live URL" value={p.liveUrl} onChange={(liveUrl) => update({ liveUrl })} placeholder="https://…" />
               <TextField label="Code URL" value={p.repoUrl} onChange={(repoUrl) => update({ repoUrl })} placeholder="https://github.com/…" />
             </Grid>
-            <ImageField label="Cover image" value={p.image} onChange={(image) => update({ image })} />
+            <ImageField label="Cover image" value={p.image} onChange={(image) => update({ image })} hint="Shown on the card." />
+            <GalleryField
+              label="More screenshots"
+              value={p.images ?? []}
+              onChange={(images) => update({ images })}
+              hint="Shown in the project popup after the cover. Select many files at once; use the arrows to reorder."
+            />
             <Toggle label="Featured (shown first)" checked={p.featured} onChange={(featured) => update({ featured })} />
           </>
         )}

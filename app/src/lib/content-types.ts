@@ -55,13 +55,21 @@ export type Project = {
   title: string;
   summary: string;
   description: string;
+  /** Cover image, shown on the card and first in the gallery. */
   image: string;
+  /** More screenshots, shown after the cover in the project gallery. */
+  images?: string[];
   tags: string[];
   liveUrl: string;
   repoUrl: string;
   featured: boolean;
   year: string;
 };
+
+/** Cover first, then the extra screenshots, without blanks or repeats. */
+export function projectImages(p: Project): string[] {
+  return [...new Set([p.image, ...(p.images ?? [])].filter(Boolean))];
+}
 
 export type Contact = {
   heading: string;

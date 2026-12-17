@@ -360,6 +360,104 @@ export function ImageField({
   );
 }
 
+/** Several images: upload many at once, reorder, remove, or paste a URL. */
+export function GalleryField({
+  label,
+  value,
+  onChange,
+  hint,
+}: {
+  label: string;
+  value: string[];
+  onChange: (v: string[]) => void;
+  hint?: string;
+}) {
+  const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [url, setUrl] = useState("");
+  const list = value ?? [];
+
+  async function onFiles(files: FileList | null) {
+    if (!files?.length) return;
+    setError("");
+    const added: string[] = [];
+    try {
+      for (const [i, file] of [...files].entries()) {
+        setBusy(`Uploading ${i + 1}/${files.length}…`);
+        added.push(await uploadFile(file));
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Upload failed.");
+    } finally {
+      if (added.length) onChange([...list, ...added]);
+      setBusy("");
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  }
+
+  const move = (i: number, dir: -1 | 1) => {
+    const j = i + dir;
+    if (j < 0 || j >= list.length) return;
+    const next = [...list];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+
+  return (
+    <div>
+      <Label label={label} hint={hint} htmlFor={id} />
+      {list.length > 0 && (
+        <ul className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {list.map((src, i) => (
+            <li key={`${src}-${i}`} className="overflow-hidden rounded-lg border border-border bg-surface-2">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export, any origin */}
+              <img src={assetUrl(src)} alt="" className="aspect-video w-full object-cover" />
+              <div className="flex items-center justify-between px-1 py-1">
+                <span className="px-1 font-mono text-xs text-muted">{i + 1}</span>
+                <div className="flex">
+                  <IconButton label="Move earlier" icon={ArrowUp01Icon} onClick={() => move(i, -1)} disabled={i === 0} />
+                  <IconButton label="Move later" icon={ArrowDown01Icon} onClick={() => move(i, 1)} disabled={i === list.length - 1} />
+                  <IconButton label="Remove" icon={Delete02Icon} danger onClick={() => onChange(list.filter((_, j) => j !== i))} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" disabled={!!busy} onClick={() => inputRef.current?.click()} className={buttonClass}>
+          <HugeiconsIcon icon={Upload01Icon} size={16} />
+          {busy || "Upload screenshots"}
+        </button>
+        <input
+          id={id}
+          value={url}
+          placeholder="…or paste an image URL and press Enter"
+          onChange={(e) => setUrl(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" || !url.trim()) return;
+            e.preventDefault();
+            onChange([...list, url.trim()]);
+            setUrl("");
+          }}
+          className={cn(inputClass, "min-w-0 flex-1")}
+        />
+      </div>
+      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/*"
+        multiple
+        className="hidden"
+        onChange={(e) => onFiles(e.target.files)}
+      />
+    </div>
+  );
+}
+
 /** Ordered list of items with add, remove and move controls. */
 export function ListEditor<T>({
   items,

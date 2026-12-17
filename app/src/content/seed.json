@@ -2,51 +2,150 @@
   "profile": {
     "name": "Musaraf Hossain",
     "role": "Full-stack Developer",
-    "roles": ["Full-stack Developer", "Next.js Engineer", "Node.js Backend Developer", "UI Craftsman"],
+    "roles": [
+      "Full-stack Developer",
+      "Next.js & Node.js Engineer",
+      "Flutter App Developer",
+      "DevOps & Linux VPS",
+      "AI/ML Enthusiast"
+    ],
     "greeting": "Hi, I'm",
-    "tagline": "I build fast, modern web apps — from pixel-perfect interfaces to reliable APIs.",
-    "about": "I'm a developer who enjoys turning ideas into products people actually use. I work across the stack with React, Next.js, Node.js and SQL, and I care about clean code, good performance and thoughtful design.\n\nThis is placeholder text. Log in to /admin to write your own story.",
-    "photo": "",
+    "tagline": "I design, build and deploy production business software for web, Android and desktop — from database and API to UI and the server it runs on.",
+    "about": "I'm Musaraf Hossain, a full-stack developer from West Bengal, India. I build complete products end to end: the database schema, the REST API, the web or mobile interface, and the Linux server it is deployed on.\n\nMy recent work is real software used by real businesses. FlyAsh runs sales, labour attendance, wages and expenses for a fly ash brick factory from one Flutter codebase on Android, Web and Windows, backed by an AdonisJS API and MySQL. Physio manages patients, appointments and billing for a physiotherapy clinic with Next.js, Express and MySQL, packaged for Android with Capacitor. I deploy and run both myself on a Linux VPS with Nginx, PM2 and HTTPS.\n\nBeyond business apps I explore AI/ML: an offline speech-to-text engine with speaker diarization (faster-whisper, WhisperX, pyannote) and a local LLM server built on Ollama.\n\nI care about clean architecture, clear documentation and shipping things that keep working after launch. I'm open to full-time roles and freelance projects.",
+    "photo": "/images/profile.webp",
     "resumeUrl": "",
     "location": "West Bengal, India",
     "available": true,
-    "availableText": "Available for freelance work",
+    "availableText": "Open to full-time roles & freelance projects",
     "stats": [
-      { "label": "Years of experience", "value": 3, "suffix": "+" },
-      { "label": "Projects shipped", "value": 15, "suffix": "+" },
-      { "label": "Happy clients", "value": 10, "suffix": "+" }
+      {
+        "label": "Production apps live",
+        "value": 2,
+        "suffix": ""
+      },
+      {
+        "label": "Platforms shipped (web, Android, Windows)",
+        "value": 3,
+        "suffix": ""
+      },
+      {
+        "label": "Public GitHub repositories",
+        "value": 39,
+        "suffix": "+"
+      }
     ]
   },
   "socials": [
-    { "label": "GitHub", "url": "https://github.com/", "icon": "github" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/", "icon": "linkedin" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/musarafhossain",
+      "icon": "github"
+    }
   ],
   "skills": [
     {
       "group": "Frontend",
       "items": [
-        { "name": "React", "level": 90 },
-        { "name": "Next.js", "level": 85 },
-        { "name": "TypeScript", "level": 80 },
-        { "name": "Tailwind CSS", "level": 90 }
+        {
+          "name": "React",
+          "level": 90
+        },
+        {
+          "name": "Next.js",
+          "level": 88
+        },
+        {
+          "name": "TypeScript",
+          "level": 82
+        },
+        {
+          "name": "Tailwind CSS",
+          "level": 88
+        },
+        {
+          "name": "Material UI",
+          "level": 80
+        }
       ]
     },
     {
       "group": "Backend",
       "items": [
-        { "name": "Node.js", "level": 85 },
-        { "name": "Express", "level": 85 },
-        { "name": "MySQL", "level": 75 },
-        { "name": "REST APIs", "level": 85 }
+        {
+          "name": "Node.js",
+          "level": 88
+        },
+        {
+          "name": "Express",
+          "level": 88
+        },
+        {
+          "name": "AdonisJS",
+          "level": 82
+        },
+        {
+          "name": "MySQL / MariaDB",
+          "level": 80
+        },
+        {
+          "name": "Django / Python",
+          "level": 70
+        }
       ]
     },
     {
-      "group": "Tools",
+      "group": "Mobile & Desktop",
       "items": [
-        { "name": "Git", "level": 85 },
-        { "name": "Linux / VPS", "level": 75 },
-        { "name": "Nginx", "level": 70 },
-        { "name": "Figma", "level": 65 }
+        {
+          "name": "Flutter / Dart",
+          "level": 82
+        },
+        {
+          "name": "Riverpod",
+          "level": 75
+        },
+        {
+          "name": "Capacitor",
+          "level": 72
+        }
+      ]
+    },
+    {
+      "group": "DevOps",
+      "items": [
+        {
+          "name": "Linux VPS",
+          "level": 80
+        },
+        {
+          "name": "Nginx",
+          "level": 78
+        },
+        {
+          "name": "PM2",
+          "level": 80
+        },
+        {
+          "name": "Git & GitHub",
+          "level": 88
+        }
+      ]
+    },
+    {
+      "group": "AI / ML",
+      "items": [
+        {
+          "name": "Whisper / speech-to-text",
+          "level": 70
+        },
+        {
+          "name": "Ollama / local LLMs",
+          "level": 68
+        },
+        {
+          "name": "Deep Learning",
+          "level": 60
+        }
       ]
     }
   ],
@@ -98,7 +197,8 @@
       "liveUrl": "https://flyash.musaraf.org.in",
       "repoUrl": "",
       "featured": true,
-      "year": "2026"
+      "year": "2026",
+      "images": []
     },
     {
       "id": "proj-physio",
@@ -117,12 +217,99 @@
       "liveUrl": "https://physio.musaraf.org.in",
       "repoUrl": "",
       "featured": true,
-      "year": "2026"
+      "year": "2026",
+      "images": []
+    },
+    {
+      "id": "proj-hisaabchat",
+      "title": "HisaabChat — Chat-style Expense Tracker",
+      "summary": "A personal expense tracker that feels like WhatsApp: every money account is a chat and every transaction is a message.",
+      "description": "A personal finance app with a familiar chat interface.\n\n• Each money account is a conversation; transactions are messages\n• Flutter 3 app with Riverpod, go_router and Material 3 for Android, Windows and Web\n• AdonisJS 7 API on Node.js with MariaDB/MySQL\n• Fully documented: PRD, architecture, API and deployment docs",
+      "image": "",
+      "images": [],
+      "tags": [
+        "Flutter",
+        "Riverpod",
+        "AdonisJS",
+        "MySQL"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/musarafhossain/HisaabChat",
+      "featured": false,
+      "year": ""
+    },
+    {
+      "id": "proj-transcription",
+      "title": "Transcription Engine — Offline Speech-to-Text",
+      "summary": "A standalone Windows executable that transcribes audio offline with word-level timestamps and speaker labels.",
+      "description": "An offline transcription engine packaged as a single whisperx.exe.\n\n• faster-whisper transcription with wav2vec2 word alignment\n• Speaker diarization with pyannote / WeSpeaker\n• File, stream and microphone modes; models run fully offline\n• Built with Python and packaged with PyInstaller",
+      "image": "",
+      "images": [],
+      "tags": [
+        "Python",
+        "Whisper",
+        "pyannote",
+        "AI/ML"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/musarafhossain/Transcription-Engine",
+      "featured": false,
+      "year": ""
+    },
+    {
+      "id": "proj-aiserver",
+      "title": "AI Server — Local LLM Backend",
+      "summary": "A Python server that runs a local LLM through Ollama for private chat and meeting-note generation.",
+      "description": "A self-hosted AI backend that keeps data on your own machine.\n\n• Chat and meeting-notes endpoints powered by a local Ollama model\n• No third-party API calls; works offline\n• Written in Python",
+      "image": "",
+      "images": [],
+      "tags": [
+        "Python",
+        "Ollama",
+        "LLM"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/musarafhossain/AI-Server",
+      "featured": false,
+      "year": ""
+    },
+    {
+      "id": "proj-bazario",
+      "title": "Bazario — Multivendor Marketplace",
+      "summary": "A Django multivendor e-commerce platform for selling web scripts, with seller and customer panels.",
+      "description": "A marketplace where multiple sellers list and sell digital products.\n\n• Separate customer and seller panels\n• Checkout with PayPal, Razorpay and Stripe\n• Multilingual storefront\n• Built with Python and Django",
+      "image": "",
+      "images": [],
+      "tags": [
+        "Django",
+        "Python",
+        "E-commerce"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/musarafhossain/Bazario",
+      "featured": false,
+      "year": ""
+    },
+    {
+      "id": "proj-examroom",
+      "title": "Exam Room Allotment System",
+      "summary": "A web app that automates assigning students to exam rooms and seats.",
+      "description": "A TypeScript web app that removes the manual work from exam seating: it allocates students to rooms and seats automatically.",
+      "image": "",
+      "images": [],
+      "tags": [
+        "TypeScript",
+        "React"
+      ],
+      "liveUrl": "https://exam-room-allotment-system.vercel.app",
+      "repoUrl": "https://github.com/musarafhossain/Exam-Room-Allotment-System",
+      "featured": false,
+      "year": ""
     }
   ],
   "contact": {
-    "heading": "Let's work together",
-    "text": "Have a project in mind or just want to say hi? Send a message and I'll get back to you soon.",
+    "heading": "Let's build something together",
+    "text": "Hiring for a full-stack, Next.js, Node.js or Flutter role, or need a business app built and deployed? Send a message with a few details and I'll get back to you soon.",
     "email": "hello@musaraf.org.in",
     "phone": "",
     "whatsapp": "",
@@ -130,23 +317,27 @@
     "formEnabled": true
   },
   "seo": {
-    "title": "Musaraf Hossain — Full-stack Developer",
-    "description": "Portfolio of Musaraf Hossain, a full-stack developer building fast, modern web apps with Next.js and Node.js.",
+    "title": "Musaraf Hossain — Full-stack Developer (Next.js, Node.js, Flutter)",
+    "description": "Musaraf Hossain is a full-stack developer in West Bengal, India, building and deploying production web, Android and desktop apps with Next.js, Node.js and Flutter.",
     "ogImage": "",
-    "keywords": "Musaraf Hossain, full-stack developer, Next.js developer, React developer, Node.js developer, web developer West Bengal, freelance web developer India, portfolio",
+    "keywords": "Musaraf Hossain, full-stack developer, Next.js developer, Node.js developer, React developer, Flutter developer, AdonisJS, Express, MySQL, DevOps, Linux VPS, web developer West Bengal, hire full-stack developer India, portfolio",
     "twitter": "",
     "googleVerification": "",
     "bingVerification": ""
   },
   "theme": {
     "accent": "#8b5cf6",
-    "auroraColors": ["#5227FF", "#7cff67", "#5227FF"]
+    "auroraColors": [
+      "#5227FF",
+      "#7cff67",
+      "#5227FF"
+    ]
   },
   "sections": {
     "about": true,
     "skills": true,
-    "experience": true,
-    "education": true,
+    "experience": false,
+    "education": false,
     "projects": true,
     "contact": true
   }

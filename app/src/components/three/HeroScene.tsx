@@ -99,7 +99,7 @@ function Rig({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function HeroScene({ colors }: { colors: string[] }) {
+export default function HeroScene({ colors, blob = true }: { colors: string[]; blob?: boolean }) {
   usePointer();
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
@@ -128,7 +128,7 @@ export default function HeroScene({ colors }: { colors: string[] }) {
         <pointLight position={[4, 3, -2]} intensity={35} color={c3} />
         <pointLight position={[0, -4, 4]} intensity={20} color={c1} />
         <Rig>
-          <Blob color={c1} />
+          {blob && <Blob color={c1} />}
           <Shape kind="torus" position={[-1.9, -1.9, -0.5]} scale={0.6} color={c2} speed={0.8} />
           <Shape kind="octa" position={[2.3, -1.6, 0.4]} scale={0.5} color={c3} wire speed={1.2} />
           <Shape kind="ico" position={[2.1, 1.8, -1]} scale={0.45} color={c2} wire />
