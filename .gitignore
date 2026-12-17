@@ -1,0 +1,33 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Node (shared)
+node_modules/
+*.log
+npm-debug.log*
+*.tsbuildinfo
+.eslintcache
+
+# Backend (Express)
+backend/.env
+backend/.env.*
+!backend/.env.example
+# Live data written by the admin panel (content, messages, uploaded files): back up, never commit
+backend/data/
+backend/uploads/
+
+# App (Next.js, static export)
+app/.env
+app/.env.*
+!app/.env.example
+app/.next/
+app/out/
+app/next-env.d.ts
+app/coverage/
+
+# Design sources and raw photos (only optimised images go in app/public)
+design/raw/

@@ -1,0 +1,140 @@
+{
+  "profile": {
+    "name": "Musaraf Hossain",
+    "role": "Full-stack Developer",
+    "roles": ["Full-stack Developer", "Next.js Engineer", "Node.js Backend Developer", "UI Craftsman"],
+    "greeting": "Hi, I'm",
+    "tagline": "I build fast, modern web apps — from pixel-perfect interfaces to reliable APIs.",
+    "about": "I'm a developer who enjoys turning ideas into products people actually use. I work across the stack with React, Next.js, Node.js and SQL, and I care about clean code, good performance and thoughtful design.\n\nThis is placeholder text. Log in to /admin to write your own story.",
+    "photo": "",
+    "resumeUrl": "",
+    "location": "West Bengal, India",
+    "available": true,
+    "availableText": "Available for freelance work",
+    "stats": [
+      { "label": "Years of experience", "value": 3, "suffix": "+" },
+      { "label": "Projects shipped", "value": 15, "suffix": "+" },
+      { "label": "Happy clients", "value": 10, "suffix": "+" }
+    ]
+  },
+  "socials": [
+    { "label": "GitHub", "url": "https://github.com/", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/", "icon": "linkedin" }
+  ],
+  "skills": [
+    {
+      "group": "Frontend",
+      "items": [
+        { "name": "React", "level": 90 },
+        { "name": "Next.js", "level": 85 },
+        { "name": "TypeScript", "level": 80 },
+        { "name": "Tailwind CSS", "level": 90 }
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        { "name": "Node.js", "level": 85 },
+        { "name": "Express", "level": 85 },
+        { "name": "MySQL", "level": 75 },
+        { "name": "REST APIs", "level": 85 }
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        { "name": "Git", "level": 85 },
+        { "name": "Linux / VPS", "level": 75 },
+        { "name": "Nginx", "level": 70 },
+        { "name": "Figma", "level": 65 }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "company": "Freelance",
+      "role": "Full-stack Developer",
+      "type": "Self-employed",
+      "location": "Remote",
+      "start": "2023",
+      "end": "",
+      "current": true,
+      "description": "Building websites, dashboards and APIs for small businesses.",
+      "highlights": [
+        "Designed and shipped full-stack apps with Next.js and Express",
+        "Deployed and maintained apps on a Linux VPS with Nginx and PM2"
+      ],
+      "logo": ""
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "institution": "Your University",
+      "degree": "Bachelor's degree",
+      "field": "Computer Science",
+      "start": "2019",
+      "end": "2023",
+      "grade": "",
+      "description": "Placeholder — edit this in /admin.",
+      "logo": ""
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "Physio Clinic Platform",
+      "summary": "Booking and patient management for a physiotherapy clinic.",
+      "description": "",
+      "image": "",
+      "tags": ["Next.js", "Express", "MySQL"],
+      "liveUrl": "",
+      "repoUrl": "",
+      "featured": true,
+      "year": "2025"
+    },
+    {
+      "id": "proj-2",
+      "title": "FlyAsh Business Site",
+      "summary": "Company website with product catalogue and enquiry form.",
+      "description": "",
+      "image": "",
+      "tags": ["Next.js", "Tailwind CSS"],
+      "liveUrl": "",
+      "repoUrl": "",
+      "featured": true,
+      "year": "2025"
+    }
+  ],
+  "contact": {
+    "heading": "Let's work together",
+    "text": "Have a project in mind or just want to say hi? Send a message and I'll get back to you soon.",
+    "email": "hello@musaraf.org.in",
+    "phone": "",
+    "whatsapp": "",
+    "location": "West Bengal, India",
+    "formEnabled": true
+  },
+  "seo": {
+    "title": "Musaraf Hossain — Full-stack Developer",
+    "description": "Portfolio of Musaraf Hossain, a full-stack developer building fast, modern web apps with Next.js and Node.js.",
+    "ogImage": "",
+    "keywords": "Musaraf Hossain, full-stack developer, Next.js developer, React developer, Node.js developer, web developer West Bengal, freelance web developer India, portfolio",
+    "twitter": "",
+    "googleVerification": "",
+    "bingVerification": ""
+  },
+  "theme": {
+    "accent": "#8b5cf6",
+    "auroraColors": ["#5227FF", "#7cff67", "#5227FF"]
+  },
+  "sections": {
+    "about": true,
+    "skills": true,
+    "experience": true,
+    "education": true,
+    "projects": true,
+    "contact": true
+  }
+}
